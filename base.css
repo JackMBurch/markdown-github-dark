@@ -5,6 +5,7 @@ body {
   margin: 0 auto;
   padding: 40px;
   border: 1px solid transparent;
+  background-color: #0d1117 !important;
 }
 
 body blockquote {
@@ -20,7 +21,7 @@ body code > div {
 }
 
 body.showEditorSelection .code-line .code-line:hover:before {
-	border-left: none;
+  border-left: none;
 }
 
 body p,
@@ -32,4 +33,105 @@ body table,
 body pre {
   margin-top: 16px;
   margin-bottom: 16px;
+}
+
+/* Fix for Cursor: Ensure code blocks have dark background - CRITICAL FIX */
+/* Target pre elements directly with maximum specificity */
+body pre,
+body pre[class],
+body pre[class*='code'],
+body pre[class*='highlight'],
+body pre code,
+body pre code.hljs,
+body pre code[class],
+body pre code[class*='hljs'],
+body .highlight,
+body .highlight pre,
+body .highlight pre code,
+body div.highlight,
+body div[class*='highlight'],
+body div[class*='code'],
+body div pre,
+body div pre code,
+body div[class*='markdown'] pre,
+body section pre,
+body article pre {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+  background-image: none !important;
+}
+
+body code.hljs,
+body code[class*='hljs'] {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+  background-image: none !important;
+}
+
+/* Fix wrapper divs around code blocks - target ONLY code block containers */
+/* Target .highlight containers and direct parents of pre (but not page containers) */
+body .highlight,
+body div.highlight,
+body
+  div:has(> pre):not(:has(> p)):not(:has(> h1)):not(:has(> h2)):not(:has(> h3)),
+body div[class*='highlight'],
+body div[class*='code-block'],
+body div[class*='code-container'] {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+  background-image: none !important;
+}
+
+/* Override white backgrounds ONLY on code block containers */
+body div[style*='background']:has(> pre):not(:has(> p)),
+body div[style*='background-color']:has(> pre):not(:has(> p)),
+body div[style*='background: white']:has(> pre),
+body div[style*='background-color: white']:has(> pre),
+body div[style*='background: #fff']:has(> pre),
+body div[style*='background-color: #fff']:has(> pre) {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+  background-image: none !important;
+}
+
+/* Ensure pre itself always has dark background - code blocks should stand out */
+/* This rule must come last to override everything */
+body pre,
+body pre[style],
+body pre[style*='background'],
+body pre[style*='background-color'] {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+  background-image: none !important;
+}
+
+/* Target code blocks at any nesting level */
+body * pre,
+body * * pre,
+body * * * pre {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+}
+
+/* Only target code block containers, NOT page containers */
+/* .highlight is the standard wrapper for code blocks */
+body .highlight,
+body div.highlight {
+  background-color: #161b22 !important;
+  background: #161b22 !important;
+}
+
+/* Fix inline code backgrounds */
+body :not(pre) > code {
+  background-color: rgba(110, 118, 129, 0.4) !important;
+}
+
+/* CRITICAL: Ensure page background stays dark (#0d1117) - must be last */
+/* Code blocks are #161b22 (lighter) to stand out from page background #0d1117 (darker) */
+body,
+body[class],
+body[id],
+body > div:not(.highlight):not(:has(> pre)),
+body > div > div:not(.highlight):not(:has(> pre)) {
+  background-color: #0d1117 !important;
 }
